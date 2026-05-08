@@ -85,7 +85,7 @@ export default function SettingsPage() {
                 <Badge tone={aiStatus.fallbackActive ? "amber" : "green"}>
                   {aiStatus.fallbackActive
                     ? "Local fallback active"
-                    : "OpenAI configured"}
+                    : `${aiStatus.provider} configured`}
                 </Badge>
                 <Badge tone="gray">{aiStatus.model}</Badge>
               </div>
@@ -94,12 +94,12 @@ export default function SettingsPage() {
             )}
             <p className="text-sm leading-6 text-muted-foreground">
               API keys stay server-only in environment variables and are never
-              returned to the browser. Add `OPENAI_API_KEY` to `.env.local`,
-              optionally set `OPENAI_MODEL`, then restart the dev server.
+              returned to the browser. Add `OPENROUTER_API_KEY` to `.env.local`,
+              optionally set `OPENROUTER_MODEL`, then restart the dev server.
             </p>
             <pre className="overflow-auto rounded-md border border-border bg-slate-950 p-4 text-sm leading-6 text-slate-50">
-{`OPENAI_API_KEY=your_key_here
-OPENAI_MODEL=gpt-5.2`}
+{`OPENROUTER_API_KEY=your_key_here
+OPENROUTER_MODEL=openrouter/auto`}
             </pre>
           </CardContent>
         </Card>

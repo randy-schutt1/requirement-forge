@@ -1,5 +1,5 @@
 export type AiStatus = {
-  provider: "OpenAI";
+  provider: "OpenRouter" | "OpenAI";
   configured: boolean;
   model: string;
   fallbackActive: boolean;

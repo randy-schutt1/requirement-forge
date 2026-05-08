@@ -142,6 +142,17 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Added finding severity filters for all, critical, warning, and info findings.
 - Added review-to-edit links from findings into Requirement Builder edit mode.
 
+### Changed: OpenRouter-First AI Provider
+
+- Updated AI provider configuration to prefer OpenRouter:
+  - `OPENROUTER_API_KEY`
+  - `OPENROUTER_MODEL`
+- Added OpenRouter chat completions integration through:
+  - `https://openrouter.ai/api/v1/chat/completions`
+- Kept legacy OpenAI environment support as a secondary fallback.
+- Updated Settings and assistant status badges to show the active provider.
+- Updated README AI setup instructions for OpenRouter.
+
 ### Added: Tests
 
 - Added tests for requirement quality scoring.
@@ -158,6 +169,7 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Added tests for requirement draft conversion and duplication.
 - Added tests for AI status reporting and assistant-output draft creation.
 - Added tests for review summary, weak requirements, and severity filtering.
+- Added tests for OpenRouter response parsing, API calls, status reporting, and assist routing.
 
 ### Verified
 

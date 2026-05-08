@@ -149,7 +149,9 @@ export function AiAssistantPanel({
         {aiStatus && (
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={aiStatus.fallbackActive ? "amber" : "green"}>
-              {aiStatus.fallbackActive ? "Local fallback active" : "OpenAI configured"}
+              {aiStatus.fallbackActive
+                ? "Local fallback active"
+                : `${aiStatus.provider} configured`}
             </Badge>
             <Badge tone="gray">{aiStatus.model}</Badge>
           </div>
