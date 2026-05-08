@@ -38,6 +38,11 @@ Requirement Forge is a local-first requirements builder for turning rough app, w
   - Settings guidance for `.env.local`
   - Assistant status badges
   - Assistant output handoff into requirement drafts
+- Section 7: Requirement Review Polish
+  - Project readiness summary
+  - Finding severity filters
+  - Review-to-edit navigation
+  - Deterministic weak-requirement analysis
 
 ## Run Locally
 

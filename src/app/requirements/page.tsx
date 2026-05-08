@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, ChevronUp, Copy, Edit3, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
@@ -39,6 +39,18 @@ export default function RequirementsPage() {
     selectedProject?.requirements.find(
       (requirement) => requirement.id === editingRequirementId,
     ) ?? null;
+
+  useEffect(() => {
+    if (!selectedProject || typeof window === "undefined") return;
+
+    const editId = new URLSearchParams(window.location.search).get("edit");
+    if (
+      editId &&
+      selectedProject.requirements.some((requirement) => requirement.id === editId)
+    ) {
+      setEditingRequirementId(editId);
+    }
+  }, [selectedProject]);
 
   return (
     <AppShell>

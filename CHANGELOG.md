@@ -128,6 +128,20 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Added AI status badges to assistant panels.
 - Added a Requirement Builder handoff that turns assistant output into an editable requirement draft.
 
+### Added: Section 7 Requirement Review Polish
+
+- Added Section 7 design/plan document:
+  - `requirements-forge-review-polish-section-7-design-plan.md`
+- Added deterministic review summary helpers for:
+  - average quality score
+  - readiness label
+  - build-ready requirement count
+  - weak requirement count
+  - finding severity counts
+- Updated AI Review with a readiness summary and progress bar.
+- Added finding severity filters for all, critical, warning, and info findings.
+- Added review-to-edit links from findings into Requirement Builder edit mode.
+
 ### Added: Tests
 
 - Added tests for requirement quality scoring.
@@ -143,10 +157,11 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Added tests for structured JSON export metadata, quality summary, and filenames.
 - Added tests for requirement draft conversion and duplication.
 - Added tests for AI status reporting and assistant-output draft creation.
+- Added tests for review summary, weak requirements, and severity filtering.
 
 ### Verified
 
-- `npm test` passed with 35 tests.
+- `npm test` passed with 38 tests.
 - `npm run build` completed successfully.
 - Browser QA verified:
   - Dashboard rendering
@@ -171,7 +186,7 @@ All notable changes to the Requirement Forge project will be tracked here.
 
 ### Next Planned Section
 
-- Section 7: Requirement Review Polish
-  - richer weak-requirement filtering
-  - review-to-edit navigation
-  - clearer project readiness summary
+- Section 8: Project Selection and Navigation Polish
+  - selected-project control
+  - clearer empty states
+  - smoother cross-page project workflows
