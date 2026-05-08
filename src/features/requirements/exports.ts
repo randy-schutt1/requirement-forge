@@ -1,5 +1,7 @@
 import type { Project, Requirement } from "./types";
 
+export type ExportFormat = "markdown" | "json";
+
 export type ExportKind =
   | "Project Brief"
   | "PRD outline"
@@ -22,6 +24,90 @@ export const EXPORT_KINDS: ExportKind[] = [
   "MVP Scope",
   "Future Backlog",
 ];
+
+export type ProjectQualitySummary = {
+  totalRequirements: number;
+  averageQualityScore: number;
+  buildReadyRequirements: number;
+  weakRequirements: number;
+};
+
+export type StructuredProjectExport = {
+  metadata: {
+    format: "Requirement Forge Structured JSON";
+    schemaVersion: "1.0";
+    generatedAt: string;
+    exportKind: ExportKind;
+    source: "Requirement Forge";
+  };
+  project: Omit<Project, "requirements">;
+  qualitySummary: ProjectQualitySummary;
+  requirements: Requirement[];
+};
+
+export function summarizeProjectQuality(
+  project: Project,
+): ProjectQualitySummary {
+  const totalRequirements = project.requirements.length;
+  const totalScore = project.requirements.reduce(
+    (sum, requirement) => sum + requirement.qualityScore,
+    0,
+  );
+
+  return {
+    totalRequirements,
+    averageQualityScore: totalRequirements
+      ? Math.round(totalScore / totalRequirements)
+      : 0,
+    buildReadyRequirements: project.requirements.filter(
+      (requirement) => requirement.qualityScore >= 75,
+    ).length,
+    weakRequirements: project.requirements.filter(
+      (requirement) => requirement.qualityScore < 50,
+    ).length,
+  };
+}
+
+function projectWithoutRequirements(project: Project): Omit<Project, "requirements"> {
+  const { requirements: _requirements, ...projectDetails } = project;
+  return projectDetails;
+}
+
+export function generateStructuredJsonExport(
+  project: Project,
+  options: {
+    exportKind?: ExportKind;
+    generatedAt?: string;
+  } = {},
+) {
+  const structured: StructuredProjectExport = {
+    metadata: {
+      format: "Requirement Forge Structured JSON",
+      schemaVersion: "1.0",
+      generatedAt: options.generatedAt ?? new Date().toISOString(),
+      exportKind: options.exportKind ?? "Project Brief",
+      source: "Requirement Forge",
+    },
+    project: projectWithoutRequirements(project),
+    qualitySummary: summarizeProjectQuality(project),
+    requirements: project.requirements,
+  };
+
+  return JSON.stringify(structured, null, 2);
+}
+
+export function generateExportFileName(
+  project: Project,
+  kind: ExportKind,
+  format: ExportFormat,
+) {
+  const slug = `${project.applicationName}-${kind}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  return `${slug}.${format === "json" ? "json" : "md"}`;
+}
 
 function listRequirements(requirements: Requirement[]) {
   if (requirements.length === 0) return "- No requirements added yet.";

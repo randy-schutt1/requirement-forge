@@ -81,6 +81,25 @@ All notable changes to the Requirement Forge project will be tracked here.
   - local fallback support when no API key is configured
   - save-as-requirement action for the selected project
 
+### Added: Section 4 Structured Export Layer
+
+- Added Section 4 design/plan document:
+  - `requirements-forge-structured-export-section-4-design-plan.md`
+- Added structured JSON exports with:
+  - export metadata
+  - schema version
+  - selected export kind
+  - generated timestamp
+  - project details
+  - requirement quality summary
+  - full requirement records
+- Added safe export filename generation.
+- Updated Export Center with:
+  - Markdown/Structured JSON format selection
+  - format-specific copy action
+  - browser download action
+  - JSON preview mode
+
 ### Added: Tests
 
 - Added tests for requirement quality scoring.
@@ -93,10 +112,11 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Added tests for the AI requirements-assist API route.
 - Added tests for voice transcript insertion and prompt construction.
 - Improved voice capture error handling so blocked microphone permission shows a clear action message instead of the raw Web Speech API error code.
+- Added tests for structured JSON export metadata, quality summary, and filenames.
 
 ### Verified
 
-- `npm test` passed with 25 tests.
+- `npm test` passed with 30 tests.
 - `npm run build` completed successfully.
 - Browser QA verified:
   - Dashboard rendering
@@ -115,13 +135,13 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Browser voice recognition depends on Web Speech API support.
 - No database or authentication yet.
 - Data is browser-local through localStorage.
-- PDF, DOCX, and JSON exports are not implemented yet.
+- PDF and DOCX exports are not implemented yet.
 - AI uses fallback output unless `OPENAI_API_KEY` is configured.
 - Anthropic provider support is not implemented yet.
 
 ### Next Planned Section
 
-- Section 4: Structured Export Layer
-  - JSON export
-  - richer export formatting
-  - export metadata
+- Section 5: Requirement Editing Workflow
+  - edit existing requirements
+  - duplicate requirements
+  - richer requirement detail view

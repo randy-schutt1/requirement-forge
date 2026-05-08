@@ -24,6 +24,10 @@ Requirement Forge is a local-first requirements builder for turning rough app, w
   - Transcript insertion into project and requirement text areas
   - Functional Voice Notes workspace
   - First-pass voice-to-requirement workflow using the existing AI route
+- Section 4: Structured Export Layer
+  - Markdown and structured JSON export formats
+  - Export metadata and project quality summary
+  - Copy and browser download actions
 
 ## Run Locally
 
@@ -52,6 +56,10 @@ If no API key is configured, the app uses deterministic local fallback responses
 ## Voice Notes
 
 Voice capture uses browser-provided speech recognition when available. Unsupported browsers still allow typed transcripts, local draft editing, AI fallback generation, and saving voice-captured ideas as requirements.
+
+## Exports
+
+The Export Center can generate Markdown prompts and structured JSON files from the selected local project. JSON exports include project metadata, quality summary, and the full requirement list.
 
 ## Project Notes
 
