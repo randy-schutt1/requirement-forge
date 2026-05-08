@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,12 +17,9 @@ import {
   REQUIREMENT_TYPES,
 } from "./constants";
 import type { Project, Requirement } from "./types";
+import type { RequirementFormValues } from "./drafts";
 
 type ProjectFormValues = Omit<Project, "id" | "createdAt" | "updatedAt" | "requirements">;
-type RequirementFormValues = Omit<
-  Requirement,
-  "id" | "createdAt" | "updatedAt" | "qualityScore"
->;
 
 const defaultProjectValues: ProjectFormValues = {
   applicationName: "",
@@ -235,13 +232,28 @@ export function ProjectForm({
 export function RequirementForm({
   onSubmit,
   submitLabel = "Add Requirement",
+  title = "Add Requirement",
+  description = "Capture enough detail for a developer or AI coding tool to build from.",
+  initialValues = defaultRequirementValues,
+  resetOnSubmit = true,
+  onCancel,
 }: {
   onSubmit: (values: RequirementFormValues) => void;
   submitLabel?: string;
+  title?: string;
+  description?: string;
+  initialValues?: RequirementFormValues;
+  resetOnSubmit?: boolean;
+  onCancel?: () => void;
 }) {
   const [values, setValues] =
-    useState<RequirementFormValues>(defaultRequirementValues);
+    useState<RequirementFormValues>(initialValues);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    setValues(initialValues);
+    setError("");
+  }, [initialValues]);
 
   function update<K extends keyof RequirementFormValues>(
     key: K,
@@ -263,16 +275,14 @@ export function RequirementForm({
     }
     setError("");
     onSubmit(values);
-    setValues(defaultRequirementValues);
+    if (resetOnSubmit) setValues(defaultRequirementValues);
   }
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Add Requirement</CardTitle>
-        <CardDescription>
-          Capture enough detail for a developer or AI coding tool to build from.
-        </CardDescription>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
         <form className="space-y-5" onSubmit={submit}>
@@ -345,7 +355,14 @@ export function RequirementForm({
             </Field>
           ))}
           {error && <p className="text-sm font-semibold text-red-700">{error}</p>}
-          <Button type="submit">{submitLabel}</Button>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">{submitLabel}</Button>
+            {onCancel && (
+              <Button type="button" variant="outline" onClick={onCancel}>
+                Cancel
+              </Button>
+            )}
+          </div>
         </form>
       </CardContent>
     </Card>

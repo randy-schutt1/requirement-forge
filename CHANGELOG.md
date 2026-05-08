@@ -100,6 +100,19 @@ All notable changes to the Requirement Forge project will be tracked here.
   - browser download action
   - JSON preview mode
 
+### Added: Section 5 Requirement Editing Workflow
+
+- Added Section 5 design/plan document:
+  - `requirements-forge-requirement-editing-section-5-design-plan.md`
+- Added requirement draft helpers for editing and duplication.
+- Extended Requirement Form so it can be reused for add and edit flows.
+- Added Requirement Builder actions for:
+  - viewing full requirement details
+  - editing saved requirements
+  - duplicating requirements
+  - deleting requirements
+- Kept deterministic quality rescoring through the existing local store update path.
+
 ### Added: Tests
 
 - Added tests for requirement quality scoring.
@@ -113,10 +126,11 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Added tests for voice transcript insertion and prompt construction.
 - Improved voice capture error handling so blocked microphone permission shows a clear action message instead of the raw Web Speech API error code.
 - Added tests for structured JSON export metadata, quality summary, and filenames.
+- Added tests for requirement draft conversion and duplication.
 
 ### Verified
 
-- `npm test` passed with 30 tests.
+- `npm test` passed with 32 tests.
 - `npm run build` completed successfully.
 - Browser QA verified:
   - Dashboard rendering
@@ -141,7 +155,7 @@ All notable changes to the Requirement Forge project will be tracked here.
 
 ### Next Planned Section
 
-- Section 5: Requirement Editing Workflow
-  - edit existing requirements
-  - duplicate requirements
-  - richer requirement detail view
+- Section 6: AI Key Setup and Assistant Polish
+  - guided API key setup documentation
+  - clearer AI configuration status
+  - assistant output handoff into requirement fields

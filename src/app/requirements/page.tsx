@@ -1,18 +1,40 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, ChevronUp, Copy, Edit3, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AiAssistantPanel } from "@/features/ai/ai-assistant-panel";
 import { RequirementForm } from "@/features/requirements/forms";
+import {
+  createDuplicateRequirementValues,
+  toRequirementFormValues,
+} from "@/features/requirements/drafts";
 import { scoreRequirement } from "@/features/requirements/score";
 import { useRequirementStore } from "@/features/requirements/store";
+import type { Requirement } from "@/features/requirements/types";
 
 export default function RequirementsPage() {
-  const { selectedProject, addRequirement, deleteRequirement } =
+  const {
+    selectedProject,
+    addRequirement,
+    updateRequirement,
+    deleteRequirement,
+  } =
     useRequirementStore();
+  const [editingRequirementId, setEditingRequirementId] = useState<string | null>(
+    null,
+  );
+  const [expandedRequirementId, setExpandedRequirementId] = useState<string | null>(
+    null,
+  );
+
+  const editingRequirement =
+    selectedProject?.requirements.find(
+      (requirement) => requirement.id === editingRequirementId,
+    ) ?? null;
 
   return (
     <AppShell>
@@ -38,9 +60,29 @@ export default function RequirementsPage() {
         ) : (
           <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
             <div className="space-y-4">
-              <RequirementForm
-                onSubmit={(values) => addRequirement(selectedProject.id, values)}
-              />
+              {editingRequirement ? (
+                <RequirementForm
+                  key={editingRequirement.id}
+                  title="Edit Requirement"
+                  description="Refine the saved requirement and keep its quality score current."
+                  submitLabel="Save Changes"
+                  initialValues={toRequirementFormValues(editingRequirement)}
+                  resetOnSubmit={false}
+                  onCancel={() => setEditingRequirementId(null)}
+                  onSubmit={(values) => {
+                    updateRequirement(
+                      selectedProject.id,
+                      editingRequirement.id,
+                      values,
+                    );
+                    setEditingRequirementId(null);
+                  }}
+                />
+              ) : (
+                <RequirementForm
+                  onSubmit={(values) => addRequirement(selectedProject.id, values)}
+                />
+              )}
               <Card>
                 <CardHeader>
                   <CardTitle>Requirements</CardTitle>
@@ -75,17 +117,62 @@ export default function RequirementsPage() {
                               </Badge>
                             </div>
                           </div>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() =>
-                              deleteRequirement(selectedProject.id, requirement.id)
-                            }
-                            aria-label={`Delete ${requirement.title}`}
-                          >
-                            <Trash2 className="h-4 w-4" aria-hidden="true" />
-                          </Button>
+                          <div className="flex flex-wrap gap-2">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() =>
+                                setExpandedRequirementId((current) =>
+                                  current === requirement.id ? null : requirement.id,
+                                )
+                              }
+                              aria-expanded={
+                                expandedRequirementId === requirement.id
+                              }
+                            >
+                              {expandedRequirementId === requirement.id ? (
+                                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                              ) : (
+                                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                              )}
+                              Details
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setEditingRequirementId(requirement.id)}
+                            >
+                              <Edit3 className="h-4 w-4" aria-hidden="true" />
+                              Edit
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() =>
+                                addRequirement(
+                                  selectedProject.id,
+                                  createDuplicateRequirementValues(requirement),
+                                )
+                              }
+                            >
+                              <Copy className="h-4 w-4" aria-hidden="true" />
+                              Duplicate
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() =>
+                                deleteRequirement(selectedProject.id, requirement.id)
+                              }
+                              aria-label={`Delete ${requirement.title}`}
+                            >
+                              <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            </Button>
+                          </div>
                         </div>
+                        {expandedRequirementId === requirement.id && (
+                          <RequirementDetails requirement={requirement} />
+                        )}
                         {result.findings.length > 0 && (
                           <ul className="mt-4 space-y-1 border-t border-border pt-3 text-sm text-muted-foreground">
                             {result.findings.slice(0, 4).map((finding) => (
@@ -106,5 +193,33 @@ export default function RequirementsPage() {
         )}
       </div>
     </AppShell>
+  );
+}
+
+function RequirementDetails({ requirement }: { requirement: Requirement }) {
+  const details = [
+    ["User story", requirement.userStory],
+    ["Acceptance criteria", requirement.acceptanceCriteria],
+    ["Inputs", requirement.inputs],
+    ["Outputs", requirement.outputs],
+    ["Dependencies", requirement.dependencies],
+    ["Edge cases", requirement.edgeCases],
+    ["Error states", requirement.errorStates],
+    ["Notes", requirement.notes],
+  ];
+
+  return (
+    <div className="mt-4 grid gap-3 border-t border-border pt-4 md:grid-cols-2">
+      {details.map(([label, value]) => (
+        <div key={label} className="rounded-md bg-slate-50 p-3">
+          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            {label}
+          </p>
+          <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-foreground">
+            {value || "Not captured."}
+          </p>
+        </div>
+      ))}
+    </div>
   );
 }

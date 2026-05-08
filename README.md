@@ -28,6 +28,11 @@ Requirement Forge is a local-first requirements builder for turning rough app, w
   - Markdown and structured JSON export formats
   - Export metadata and project quality summary
   - Copy and browser download actions
+- Section 5: Requirement Editing Workflow
+  - Edit saved requirements
+  - Duplicate existing requirements
+  - Expand requirement detail fields
+  - Deterministic rescoring after edits
 
 ## Run Locally
 
