@@ -23,3 +23,19 @@ export function buildVoiceAssistInput({
 
   return sections.join("\n\n");
 }
+
+export function speechRecognitionErrorMessage(error: string) {
+  if (error === "not-allowed" || error === "service-not-allowed") {
+    return "Microphone access was blocked. Allow microphone permission for this site, then try Voice again.";
+  }
+
+  if (error === "no-speech") {
+    return "No speech was detected. Check your microphone and try Voice again.";
+  }
+
+  if (error === "audio-capture") {
+    return "No microphone was found. Connect or enable a microphone, then try Voice again.";
+  }
+
+  return `Speech recognition stopped: ${error}.`;
+}

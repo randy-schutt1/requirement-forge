@@ -6,6 +6,7 @@ import type {
   SpeechRecognitionResultEvent,
   SpeechRecognitionWindow,
 } from "./speech-recognition-types";
+import { speechRecognitionErrorMessage } from "./transcript";
 
 function getSpeechRecognitionConstructor() {
   if (typeof window === "undefined") return null;
@@ -67,7 +68,7 @@ export function useSpeechRecognition({
       recognitionRef.current = null;
     };
     recognition.onerror = (event) => {
-      setError(`Speech recognition stopped: ${event.error}.`);
+      setError(speechRecognitionErrorMessage(event.error));
       setIsListening(false);
     };
     recognition.onresult = (event: SpeechRecognitionResultEvent) => {

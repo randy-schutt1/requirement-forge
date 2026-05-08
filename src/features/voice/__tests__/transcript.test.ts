@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { appendTranscript, buildVoiceAssistInput } from "../transcript";
+import {
+  appendTranscript,
+  buildVoiceAssistInput,
+  speechRecognitionErrorMessage,
+} from "../transcript";
 
 describe("appendTranscript", () => {
   it("returns the transcript when the existing value is empty", () => {
@@ -45,5 +49,19 @@ describe("buildVoiceAssistInput", () => {
 
     expect(result).toContain("Create a dashboard filter.");
     expect(result).not.toContain("Project context:");
+  });
+});
+
+describe("speechRecognitionErrorMessage", () => {
+  it("explains not-allowed microphone permission failures", () => {
+    expect(speechRecognitionErrorMessage("not-allowed")).toBe(
+      "Microphone access was blocked. Allow microphone permission for this site, then try Voice again.",
+    );
+  });
+
+  it("keeps a useful fallback for unknown speech errors", () => {
+    expect(speechRecognitionErrorMessage("network")).toBe(
+      "Speech recognition stopped: network.",
+    );
   });
 });

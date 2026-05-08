@@ -92,6 +92,7 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Added tests for OpenAI response extraction and JSON normalization.
 - Added tests for the AI requirements-assist API route.
 - Added tests for voice transcript insertion and prompt construction.
+- Improved voice capture error handling so blocked microphone permission shows a clear action message instead of the raw Web Speech API error code.
 
 ### Verified
 
