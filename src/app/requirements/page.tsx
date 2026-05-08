@@ -9,8 +9,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AiAssistantPanel } from "@/features/ai/ai-assistant-panel";
 import { RequirementForm } from "@/features/requirements/forms";
 import {
+  createRequirementValuesFromAssistantOutput,
   createDuplicateRequirementValues,
   toRequirementFormValues,
+  type RequirementFormValues,
 } from "@/features/requirements/drafts";
 import { scoreRequirement } from "@/features/requirements/score";
 import { useRequirementStore } from "@/features/requirements/store";
@@ -30,6 +32,8 @@ export default function RequirementsPage() {
   const [expandedRequirementId, setExpandedRequirementId] = useState<string | null>(
     null,
   );
+  const [assistantDraft, setAssistantDraft] =
+    useState<RequirementFormValues | null>(null);
 
   const editingRequirement =
     selectedProject?.requirements.find(
@@ -80,7 +84,11 @@ export default function RequirementsPage() {
                 />
               ) : (
                 <RequirementForm
-                  onSubmit={(values) => addRequirement(selectedProject.id, values)}
+                  initialValues={assistantDraft ?? undefined}
+                  onSubmit={(values) => {
+                    addRequirement(selectedProject.id, values);
+                    setAssistantDraft(null);
+                  }}
                 />
               )}
               <Card>
@@ -188,7 +196,15 @@ export default function RequirementsPage() {
                 </CardContent>
               </Card>
             </div>
-            <AiAssistantPanel project={selectedProject} />
+            <AiAssistantPanel
+              project={selectedProject}
+              onUseOutput={(response) => {
+                setEditingRequirementId(null);
+                setAssistantDraft(
+                  createRequirementValuesFromAssistantOutput(response),
+                );
+              }}
+            />
           </div>
         )}
       </div>

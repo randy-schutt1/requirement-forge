@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  createRequirementValuesFromAssistantOutput,
   createDuplicateRequirementValues,
   toRequirementFormValues,
 } from "../drafts";
@@ -28,5 +29,21 @@ describe("requirement drafts", () => {
     expect(values.description).toBe(requirement.description);
     expect(values.type).toBe(requirement.type);
     expect(values.priority).toBe(requirement.priority);
+  });
+
+  it("creates editable requirement values from assistant output", () => {
+    const values = createRequirementValuesFromAssistantOutput({
+      summary: "Generated local fallback guidance.",
+      output:
+        "Improved requirement: Users can refine AI output into a saved requirement draft.",
+    });
+
+    expect(values.title).toBe("Generated local fallback guidance.");
+    expect(values.description).toBe(
+      "Improved requirement: Users can refine AI output into a saved requirement draft.",
+    );
+    expect(values.type).toBe("Functional");
+    expect(values.priority).toBe("Should have");
+    expect(values.notes).toContain("Drafted from AI Assistant output.");
   });
 });

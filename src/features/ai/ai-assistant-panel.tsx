@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Bot, Loader2, WandSparkles } from "lucide-react";
+import { Bot, ClipboardCheck, Loader2, WandSparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ASSIST_MODES, type AssistMode, type RequirementsAssistResponse } from "./types";
+import type { AiStatus } from "./status";
 import type { Project } from "@/features/requirements/types";
 
 const modeLabels: Record<AssistMode, string> = {
@@ -52,11 +53,13 @@ export function AiAssistantPanel({
   defaultMode = "improve_requirement",
   title = "AI Assistant",
   description = "Send project context to the backend assistant route.",
+  onUseOutput,
 }: {
   project: Project | null;
   defaultMode?: AssistMode;
   title?: string;
   description?: string;
+  onUseOutput?: (response: RequirementsAssistResponse) => void;
 }) {
   const [assistMode, setAssistMode] = useState<AssistMode>(defaultMode);
   const initialContext = useMemo(() => buildProjectContext(project), [project]);
@@ -66,10 +69,31 @@ export function AiAssistantPanel({
   );
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [aiStatus, setAiStatus] = useState<AiStatus | null>(null);
 
   useEffect(() => {
     setUserInput((current) => (current.trim() ? current : initialContext));
   }, [initialContext]);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadStatus() {
+      try {
+        const result = await fetch("/api/ai/status");
+        if (!result.ok) return;
+        const json = (await result.json()) as AiStatus;
+        if (active) setAiStatus(json);
+      } catch {
+        if (active) setAiStatus(null);
+      }
+    }
+
+    loadStatus();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function runAssist() {
     if (!project) {
@@ -122,6 +146,14 @@ export function AiAssistantPanel({
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
+        {aiStatus && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone={aiStatus.fallbackActive ? "amber" : "green"}>
+              {aiStatus.fallbackActive ? "Local fallback active" : "OpenAI configured"}
+            </Badge>
+            <Badge tone="gray">{aiStatus.model}</Badge>
+          </div>
+        )}
         <div className="space-y-2">
           <Label htmlFor="assistMode">Assist mode</Label>
           <Select
@@ -189,6 +221,16 @@ export function AiAssistantPanel({
                   ))}
                 </ul>
               </div>
+            )}
+            {onUseOutput && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => onUseOutput(response)}
+              >
+                <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                Use Output
+              </Button>
             )}
           </div>
         )}

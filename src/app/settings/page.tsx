@@ -1,14 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { AiStatus } from "@/features/ai/status";
 import { useRequirementStore } from "@/features/requirements/store";
 
 export default function SettingsPage() {
   const { clearAllProjects } = useRequirementStore();
   const [confirming, setConfirming] = useState(false);
+  const [aiStatus, setAiStatus] = useState<AiStatus | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadStatus() {
+      try {
+        const result = await fetch("/api/ai/status");
+        if (!result.ok) return;
+        const json = (await result.json()) as AiStatus;
+        if (active) setAiStatus(json);
+      } catch {
+        if (active) setAiStatus(null);
+      }
+    }
+
+    loadStatus();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <AppShell>
@@ -56,12 +79,28 @@ export default function SettingsPage() {
           <CardHeader>
             <CardTitle>AI Provider</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
+            {aiStatus ? (
+              <div className="flex flex-wrap gap-2">
+                <Badge tone={aiStatus.fallbackActive ? "amber" : "green"}>
+                  {aiStatus.fallbackActive
+                    ? "Local fallback active"
+                    : "OpenAI configured"}
+                </Badge>
+                <Badge tone="gray">{aiStatus.model}</Badge>
+              </div>
+            ) : (
+              <Badge tone="gray">Checking AI status</Badge>
+            )}
             <p className="text-sm leading-6 text-muted-foreground">
-              OpenAI or Anthropic API configuration arrives in Section 2. API
-              keys will be stored as environment variables, never in frontend
-              code.
+              API keys stay server-only in environment variables and are never
+              returned to the browser. Add `OPENAI_API_KEY` to `.env.local`,
+              optionally set `OPENAI_MODEL`, then restart the dev server.
             </p>
+            <pre className="overflow-auto rounded-md border border-border bg-slate-950 p-4 text-sm leading-6 text-slate-50">
+{`OPENAI_API_KEY=your_key_here
+OPENAI_MODEL=gpt-5.2`}
+            </pre>
           </CardContent>
         </Card>
       </div>

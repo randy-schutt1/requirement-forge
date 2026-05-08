@@ -33,6 +33,11 @@ Requirement Forge is a local-first requirements builder for turning rough app, w
   - Duplicate existing requirements
   - Expand requirement detail fields
   - Deterministic rescoring after edits
+- Section 6: AI Key Setup and Assistant Polish
+  - Backend AI configuration status endpoint
+  - Settings guidance for `.env.local`
+  - Assistant status badges
+  - Assistant output handoff into requirement drafts
 
 ## Run Locally
 
@@ -57,6 +62,7 @@ OPENAI_MODEL=gpt-5.2
 ```
 
 If no API key is configured, the app uses deterministic local fallback responses.
+The Settings page shows whether the backend is currently using OpenAI or local fallback mode.
 
 ## Voice Notes
 

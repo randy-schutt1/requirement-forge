@@ -113,6 +113,21 @@ All notable changes to the Requirement Forge project will be tracked here.
   - deleting requirements
 - Kept deterministic quality rescoring through the existing local store update path.
 
+### Added: Section 6 AI Key Setup and Assistant Polish
+
+- Added Section 6 design/plan document:
+  - `requirements-forge-ai-key-setup-section-6-design-plan.md`
+- Added backend AI status route:
+  - `GET /api/ai/status`
+- Added server-only AI configuration reporting for:
+  - provider
+  - configured state
+  - active model
+  - fallback mode
+- Updated Settings with AI status badges and `.env.local` setup guidance.
+- Added AI status badges to assistant panels.
+- Added a Requirement Builder handoff that turns assistant output into an editable requirement draft.
+
 ### Added: Tests
 
 - Added tests for requirement quality scoring.
@@ -127,10 +142,11 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Improved voice capture error handling so blocked microphone permission shows a clear action message instead of the raw Web Speech API error code.
 - Added tests for structured JSON export metadata, quality summary, and filenames.
 - Added tests for requirement draft conversion and duplication.
+- Added tests for AI status reporting and assistant-output draft creation.
 
 ### Verified
 
-- `npm test` passed with 32 tests.
+- `npm test` passed with 35 tests.
 - `npm run build` completed successfully.
 - Browser QA verified:
   - Dashboard rendering
@@ -155,7 +171,7 @@ All notable changes to the Requirement Forge project will be tracked here.
 
 ### Next Planned Section
 
-- Section 6: AI Key Setup and Assistant Polish
-  - guided API key setup documentation
-  - clearer AI configuration status
-  - assistant output handoff into requirement fields
+- Section 7: Requirement Review Polish
+  - richer weak-requirement filtering
+  - review-to-edit navigation
+  - clearer project readiness summary
