@@ -18,6 +18,12 @@ Requirement Forge is a local-first requirements builder for turning rough app, w
   - Local fallback responses when no API key is configured
   - AI Assistant panel
   - Project-Level AI Review panel
+- Section 3: Voice Layer
+  - Browser speech recognition through the Web Speech API
+  - Reusable microphone control
+  - Transcript insertion into project and requirement text areas
+  - Functional Voice Notes workspace
+  - First-pass voice-to-requirement workflow using the existing AI route
 
 ## Run Locally
 
@@ -42,6 +48,10 @@ OPENAI_MODEL=gpt-5.2
 ```
 
 If no API key is configured, the app uses deterministic local fallback responses.
+
+## Voice Notes
+
+Voice capture uses browser-provided speech recognition when available. Unsupported browsers still allow typed transcripts, local draft editing, AI fallback generation, and saving voice-captured ideas as requirements.
 
 ## Project Notes
 

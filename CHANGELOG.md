@@ -65,6 +65,22 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Replaced the disabled Requirement Builder AI helper with a working AI Assistant panel.
 - Added Project-Level AI Review panel on the AI Review page.
 
+### Added: Section 3 Voice Layer
+
+- Added Section 3 design/plan document:
+  - `requirements-forge-voice-layer-section-3-design-plan.md`
+- Added reusable browser speech recognition support through:
+  - `src/features/voice/use-speech-recognition.ts`
+  - `src/features/voice/microphone-control.tsx`
+- Added transcript helpers for safe text insertion and voice-assist prompt construction.
+- Replaced disabled microphone buttons in project intake and requirement builder text areas with working voice insertion controls.
+- Rebuilt Voice Notes as a functional local-first workspace with:
+  - editable transcript capture
+  - selected project context
+  - voice-to-requirement assist using `POST /api/ai/requirements-assist`
+  - local fallback support when no API key is configured
+  - save-as-requirement action for the selected project
+
 ### Added: Tests
 
 - Added tests for requirement quality scoring.
@@ -75,10 +91,11 @@ All notable changes to the Requirement Forge project will be tracked here.
 - Added tests for AI prompt construction.
 - Added tests for OpenAI response extraction and JSON normalization.
 - Added tests for the AI requirements-assist API route.
+- Added tests for voice transcript insertion and prompt construction.
 
 ### Verified
 
-- `npm test` passed with 20 tests.
+- `npm test` passed with 25 tests.
 - `npm run build` completed successfully.
 - Browser QA verified:
   - Dashboard rendering
@@ -94,21 +111,16 @@ All notable changes to the Requirement Forge project will be tracked here.
 
 ### Known Limitations
 
-- Voice recording and transcription are not implemented yet.
-- Voice-to-Requirement is not implemented yet.
+- Browser voice recognition depends on Web Speech API support.
 - No database or authentication yet.
 - Data is browser-local through localStorage.
 - PDF, DOCX, and JSON exports are not implemented yet.
 - AI uses fallback output unless `OPENAI_API_KEY` is configured.
 - Anthropic provider support is not implemented yet.
-- The folder is not currently initialized as a git repository.
 
 ### Next Planned Section
 
-- Section 3: Voice Layer
-  - browser speech recognition
-  - reusable microphone controls
-  - transcript insertion into major text areas
-  - functional Voice Notes page
-  - first-pass Voice-to-Requirement workflow using the AI assistant route
-
+- Section 4: Structured Export Layer
+  - JSON export
+  - richer export formatting
+  - export metadata

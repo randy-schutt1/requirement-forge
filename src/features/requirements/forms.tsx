@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { MicrophoneControl } from "@/features/voice/microphone-control";
+import { appendTranscript } from "@/features/voice/transcript";
 import {
   FORGE_CATEGORIES,
   PROJECT_STATUSES,
@@ -73,18 +74,29 @@ function Field({
   );
 }
 
-function VoiceButton() {
+function VoiceTextarea({
+  id,
+  value,
+  onChange,
+}: {
+  id: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      disabled
-      title="Voice capture arrives in Section 3"
-    >
-      <Mic className="h-4 w-4" aria-hidden="true" />
-      Voice
-    </Button>
+    <div className="space-y-2">
+      <Textarea
+        id={id}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      <MicrophoneControl
+        compact
+        onTranscript={(transcript) =>
+          onChange(appendTranscript(value, transcript))
+        }
+      />
+    </div>
   );
 }
 
@@ -203,16 +215,13 @@ export function ProjectForm({
             ["notes", "Notes"],
           ].map(([key, label]) => (
             <Field key={key} id={key} label={label} required={key !== "notes"}>
-              <div className="space-y-2">
-                <Textarea
-                  id={key}
-                  value={String(values[key as keyof ProjectFormValues])}
-                  onChange={(event) =>
-                    update(key as keyof ProjectFormValues, event.target.value)
-                  }
-                />
-                <VoiceButton />
-              </div>
+              <VoiceTextarea
+                id={key}
+                value={String(values[key as keyof ProjectFormValues])}
+                onChange={(value) =>
+                  update(key as keyof ProjectFormValues, value)
+                }
+              />
             </Field>
           ))}
           {error && <p className="text-sm font-semibold text-red-700">{error}</p>}
@@ -314,7 +323,17 @@ export function RequirementForm({
             ["notes", "Notes"],
           ].map(([key, label]) => (
             <Field key={key} id={key} label={label} required={key === "description"}>
-              <div className="space-y-2">
+              {["description", "userStory", "acceptanceCriteria", "notes"].includes(
+                key,
+              ) ? (
+                <VoiceTextarea
+                  id={key}
+                  value={String(values[key as keyof RequirementFormValues])}
+                  onChange={(value) =>
+                    update(key as keyof RequirementFormValues, value)
+                  }
+                />
+              ) : (
                 <Textarea
                   id={key}
                   value={String(values[key as keyof RequirementFormValues])}
@@ -322,10 +341,7 @@ export function RequirementForm({
                     update(key as keyof RequirementFormValues, event.target.value)
                   }
                 />
-                {["description", "userStory", "acceptanceCriteria", "notes"].includes(
-                  key,
-                ) && <VoiceButton />}
-              </div>
+              )}
             </Field>
           ))}
           {error && <p className="text-sm font-semibold text-red-700">{error}</p>}
